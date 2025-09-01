@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Board</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Arial', sans-serif;
+            background: url('https://images.chesscomfiles.com/uploads/v1/images_users/tiny_mce/PedroPinhata/phpVmOHiw.png') center/cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .chess-container {
+            background: linear-gradient(145deg, #34495e, #2c3e50);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.3),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .chess-board {
+            display: grid;
+            grid-template-columns: repeat(8, 80px);
+            grid-template-rows: repeat(8, 80px);
+            border: 1px solid #333;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 
+                0 15px 30px rgba(0,0,0,0.4),
+                inset 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        .square {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .square:hover {
+            transform: scale(1.05);
+            z-index: 10;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+        }
+
+        .light {
+            background: #ffffff;
+        }
+
+        .dark {
+            background: #000000;
+        }
+
+        .piece {
+            width: 70px;
+            height: 70px;
+            transition: all 0.3s ease;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .piece:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(3px 3px 6px rgba(0,0,0,0.5));
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #ecf0f1;
+            font-size: 2.5em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            letter-spacing: 2px;
+        }
+
+        .coordinates {
+            position: absolute;
+            color: #7f8c8d;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .rank {
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .file {
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    </style>
+</head>
+<body>
+    <div class="chess-container">
+        <div class="title">♔ CHESS BOARD ♕</div>
+        <div class="chess-board">
+            <div class="square light" style="position: relative;">
+                <div class="coordinates rank">8</div>
+                <div class="coordinates file">a</div>
+                <img src="https://i.ibb.co/6P0630D/black-rook.png" alt="Black Rook" class="piece">
+            </div>
+            <div class="square dark">
+                <img src="https://i.ibb.co/3k5fHw9/black-knight.png" alt="Black Knight" class="piece">
+            </div>
+            <div class="square light">
+                <img src="https://i.ibb.co/3kR0n4J/black-bishop.png" alt="Black Bishop" class="piece">
+            </div>
+            <div class="square dark">
+                <img src="https://i.ibb.co/Yd4BwT7/black-queen.png" alt="Black Queen" class="piece">
+            </div>
+            <div class="square light">
+                <img src="https://i.ibb.co/1K7Tf1g/black-king.png" alt="Black King" class="piece">
+            </div>
+            <div class="square dark">
+                <img src="https://i.ibb.co/3kR0n4J/black-bishop.png" alt="Black Bishop" class="piece">
+            </div>
+            <div class="square light">
+                <img src="https://i.ibb.co/3k5fHw9/black-knight.png" alt="Black Knight" class="piece">
+            </div>
+            <div class="square dark" style="position: relative;">
+                <div class="coordinates file">h</div>
+                <img src="https://i.ibb.co/6P0630D/black-rook.png" alt="Black Rook" class="piece">
+            </div>
+
+            <div class="square dark" style="position: relative;">
+                <div class="coordinates rank">7</div>
+                <img src="https://i.ibb.co/Q8Q7c8D/black-pawn.png" alt="Black Pawn" class="piece">
+            </div>
+            <div class="square light">
+                <img src="https://i.ibb.co/Q8Q7c8D/black-pawn.png" alt="Black Pawn" class="piece">
+            </div>
+            <div class="square dark">
+                <img src="https://i.ibb.co/Q8Q7c8D/black-pawn.png" alt="Black Pawn" class="piece">
+            </div>
+            <div class="square light">
+                <img src="https://i.ibb.co/Q8Q7c8D/black-pawn.png" alt="Black Pawn" class="piece">
+            </div>
+            <div class="square dark">
+                <img src="https://i.ibb.co/Q8Q7c8D/black-pawn.png" alt="Black Pawn" class="piece">
+            </div>
+            <div class="square light">
+                <img src="https://i.ibb.co/Q8Q7c8D/black-pawn.png" alt="Black Pawn" class="piece">
+            </div>
+            <div class="square dark">
+                <img src="https://i.ibb.co/Q8Q7c8D/black-pawn.png" alt="Black Pawn" class="piece">
+            </div>
+            <div class="square light">
+                <img src="https://i.ibb.co/Q8Q7c8D/black-pawn.png" alt="Black Pawn" class="piece">
+            </div>
+
+            <div class="square light" style="position: relative;">
+                <div class="coordinates rank">6</div>
+            </div>
+            <div class="square dark"></div>
+            <div class="square light"></div>
+            <div class="square dark"></div>
+            <div class="square light"></div>
+            <div class="square dark"></div>
+            <div class="square light"></div>
+            <div class="square dark"></div>
+
+            <div class="square dark" style="position: relative;">
+                <div class="coordinates rank">5</div>
+            </div>
+            <div class="square light"></div>
+            <div class="square dark"></div>
+            <div class="square light"></div>
+            <div class="square dark"></div>
+            <div class="square light"></div>
+            <div class="square dark"></div>
+            <div class="square light"></div>
+
+            <div class="square light" style="position: relative;">
+                <div class="coordinates rank">4</div>
+            </div>
+            <div class="square dark"></div>
+            <div class="square light"></div>
+            <div class="square dark"></div>
+            <div class="square light"></div>
+            <div class="square dark"></div>
+            <div class="square light"></div>
+            <div class="square dark"></div>
+
+            <div class="square dark" style="position: relative;">
+                <div class="coordinates rank">3</div>
+            </div>
+            <div class="square light"></div>
+            <div class="square dark"></div>
+            <div class="square light"></div>
+            <div class="square dark"></div>
+            <div class="square light"></div>
+            <div class="square dark"></div>
+            <div class="square light"></div>
+
+            <div class="square light" style="position: relative;">
+                <div class="coordinates rank">2</div>
+                <img src="https://i.ibb.co/r735V4B/white-pawn.png" alt="White Pawn" class="piece">
+            </div>
+            <div class="square dark">
+                <img src="https://i.ibb.co/r735V4B/white-pawn.png" alt="White Pawn" class="piece">
+            </div>
+            <div class="square light">
+                <img src="https://i.ibb.co/r735V4B/white-pawn.png" alt="White Pawn" class="piece">
+            </div>
+            <div class="square dark">
+                <img src="https://i.ibb.co/r735V4B/white-pawn.png" alt="White Pawn" class="piece">
+            </div>
+            <div class="square light">
+                <img src="https://i.ibb.co/r735V4B/white-pawn.png" alt="White Pawn" class="piece">
+            </div>
+            <div class="square dark">
+                <img src="https://i.ibb.co/r735V4B/white-pawn.png" alt="White Pawn" class="piece">
+            </div>
+            <div class="square light">
+                <img src="https://i.ibb.co/r735V4B/white-pawn.png" alt="White Pawn" class="piece">
+            </div>
+            <div class="square dark">
+                <img src="https://i.ibb.co/r735V4B/white-pawn.png" alt="White Pawn" class="piece">
+            </div>
+
+            <div class="square dark" style="position: relative;">
+                <div class="coordinates rank">1</div>
+                <div class="coordinates file">a</div>
+                <img src="https://i.ibb.co/7Yh235m/white-rook.png" alt="White Rook" class="piece">
+            </div>
+            <div class="square light">
+                <img src="https://i.ibb.co/60q876m/white-knight.png" alt="White Knight" class="piece">
+            </div>
+            <div class="square dark">
+                <img src="https://i.ibb.co/F8Qy6vK/white-bishop.png" alt="White Bishop" class="piece">
+            </div>
+            <div class="square light">
+                <img src="https://i.ibb.co/5cQz114/white-queen.png" alt="White Queen" class="piece">
+            </div>
+            <div class="square dark">
+                <img src="https://i.ibb.co/8Y5Bq4N/white-king.png" alt="White King" class="piece">
+            </div>
+            <div class="square light">
+                <img src="https://i.ibb.co/F8Qy6vK/white-bishop.png" alt="White Bishop" class="piece">
+            </div>
+            <div class="square dark">
+                <img src="https://i.ibb.co/60q876m/white-knight.png" alt="White Knight" class="piece">
+            </div>
+            <div class="square light" style="position: relative;">
+                <div class="coordinates file">h</div>
+                <img src="https://i.ibb.co/7Yh235m/white-rook.png" alt="White Rook" class="piece">
+            </div>
+        </div>
+    </div>
+</body>
+</html>
